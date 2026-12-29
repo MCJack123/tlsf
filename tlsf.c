@@ -8,7 +8,7 @@
 #include <limits.h>
 #include <stdio.h>
 #include <stdint.h>
-#include "tlsf.h"
+#include "include/tlsf.h"
 #include "tlsf_block_functions.h"
 #include "tlsf_control_functions.h"
 
@@ -63,6 +63,7 @@ static control_t* control_construct(control_t* control, size_t bytes)
 		return NULL;
 	}
 
+	control->block_null.size = bytes;
 	control->block_null.next_free = &control->block_null;
 	control->block_null.prev_free = &control->block_null;
 
